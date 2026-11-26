@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atharv Patil · Software, Data and AI Engineer</title>
+    <meta name="description" content="Atharv Patil builds websites, data pipelines and AI tools. Tested projects in Python, SQL, React, C# and C++." />
+    <meta property="og:title" content="Atharv Patil · Software, Data and AI Engineer" />
+    <meta property="og:description" content="Websites, data pipelines and AI tools. Every project tested and explained." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://atharv1414.github.io/" />
+    <meta property="og:image" content="https://atharv1414.github.io/shots/hotel.jpg" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Apply a saved theme before the first paint, so the page never flashes the wrong colours.
+      try {
+        const t = localStorage.getItem('theme')
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
+      } catch {
+        /* storage blocked: follow the system setting */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

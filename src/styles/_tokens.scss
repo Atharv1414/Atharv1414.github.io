@@ -1,0 +1,58 @@
+// Colour tokens. Light is the default; dark follows the system unless the visitor picks a theme.
+@mixin light {
+  --paper: #f6f4ef;
+  --paper-2: #eeebe3;
+  --card: #fbfaf7;
+  --ink: #1b1a17;
+  --ink-2: #57534a;
+  --line: #d8d3c7;
+  --accent: #c2381a;
+  --accent-ink: #fff;
+  --build: #2f5fd0;
+  --data: #16766c;
+  --ai: #7246dc;
+  --business: #8f620b;
+  --shadow: 0 1px 2px rgb(27 26 23 / 6%), 0 12px 32px -12px rgb(27 26 23 / 18%);
+}
+
+@mixin dark {
+  --paper: #131311;
+  --paper-2: #1a1a17;
+  --card: #1f1e1b;
+  --ink: #edeae3;
+  --ink-2: #aaa59a;
+  --line: #34322d;
+  --accent: #ff7a52;
+  --accent-ink: #1b1a17;
+  --build: #6f98ff;
+  --data: #35c2b1;
+  --ai: #b293ff;
+  --business: #e3b04b;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 12px 32px -12px rgb(0 0 0 / 60%);
+}
+
+:root {
+  @include light;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark;
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  @include dark;
+
+  color-scheme: dark;
+}
+
+$display: 'Fraunces Variable', georgia, serif;
+$sans: 'IBM Plex Sans', system-ui, sans-serif;
+$mono: 'IBM Plex Mono', ui-monospace, monospace;
+$wide: 900px;
+$narrow: 600px;
