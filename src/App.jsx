@@ -12,7 +12,7 @@ export default function App({ projects = data.projects, updated = data.updated }
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <Header />
+      <Header updated={updated} />
       <main id="main">
         <Hero projects={projects} />
         <Work />
@@ -22,11 +22,12 @@ export default function App({ projects = data.projects, updated = data.updated }
       </main>
       <footer className="footer">
         <div className="wrap footer__inner">
-          <p>© {updated.slice(0, 4)} {profile.name}</p>
+          <p className="footer__name">{profile.name}</p>
           <p>
-            Built with React and SCSS, tested with Vitest and Playwright. The project list updates
-            itself from GitHub every day; last updated {formatDate(updated)}.
+            Built with React and SCSS. Tested with Vitest, Playwright and axe. The project list
+            refreshes from GitHub every day.
           </p>
+          <p className="footer__rev">Rev. {formatDate(updated)}</p>
         </div>
       </footer>
     </>

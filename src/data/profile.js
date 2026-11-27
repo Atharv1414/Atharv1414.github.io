@@ -2,8 +2,11 @@
 export const profile = {
   name: 'Atharv Patil',
   title: 'Software, Data and AI Engineer',
+  headline: 'I build websites, data pipelines and AI tools, and I test every one.',
   intro:
-    'I build websites, data pipelines and AI tools that solve real business problems. Every project is tested, explains how it works, and is open about its limits.',
+    'Each project solves a real business problem, explains how it works, and is open about its limits. Most were built in a daily series: a new, tested project every day.',
+  education: 'MSc, University of Exeter',
+  status: 'Open to graduate and junior roles',
   looking:
     'I am looking for graduate and junior roles in software, data and AI engineering, and I am happy to relocate.',
   links: {

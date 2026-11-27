@@ -14,7 +14,7 @@ describe('portfolio page', () => {
   it('shows the name and every section', () => {
     render(<App />)
     expect(screen.getByRole('heading', { level: 1, name: 'Atharv Patil' })).toBeInTheDocument()
-    for (const name of [/Things I have built/, /Every project/, /How I work/, /Let.s talk/]) {
+    for (const name of [/Built, tested and measured/, /Every project/, /How I work/, /Let.s talk/]) {
       expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument()
     }
   })

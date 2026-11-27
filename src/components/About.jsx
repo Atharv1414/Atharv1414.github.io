@@ -1,62 +1,58 @@
 import { certifications, education, experience, principles, skills } from '../data/profile.js'
+import SectionHead from './SectionHead.jsx'
 
 export default function About() {
   return (
     <section className="section" id="about" aria-labelledby="about-title">
       <div className="wrap">
-        <header className="section__head">
-          <p className="eyebrow"><span className="eyebrow__n">03</span> About</p>
-          <h2 id="about-title" className="section__title">How I work</h2>
-        </header>
+        <SectionHead n="03" label="About" id="about-title" title="How I work" />
 
-        <ul className="principles">
-          {principles.map((p) => (
+        <ol className="principles">
+          {principles.map((p, i) => (
             <li key={p.title}>
+              <p className="principles__n">P{i + 1}</p>
               <h3>{p.title}</h3>
               <p>{p.text}</p>
             </li>
           ))}
-        </ul>
+        </ol>
 
         <div className="cv">
-          <div className="cv__col">
-            <h3 className="subhead">Experience</h3>
-            <ol className="timeline">
+          <div>
+            <h3 className="minihead">Experience</h3>
+            <dl className="ledger">
               {experience.map((e) => (
-                <li key={e.role + e.org}>
-                  <p className="timeline__when">From {e.start}</p>
-                  <p className="timeline__what">{e.role}</p>
-                  <p className="timeline__where">{e.org}</p>
-                </li>
+                <div className="ledger__row" key={e.role + e.org}>
+                  <dt>From {e.start}</dt>
+                  <dd><strong>{e.role}</strong><span>{e.org}</span></dd>
+                </div>
               ))}
-            </ol>
+            </dl>
 
-            <h3 className="subhead">Education</h3>
-            <ol className="timeline">
+            <h3 className="minihead">Education</h3>
+            <dl className="ledger">
               {education.map((e) => (
-                <li key={e.award}>
-                  <p className="timeline__what">{e.award}</p>
-                  <p className="timeline__where">{e.org}</p>
-                </li>
+                <div className="ledger__row" key={e.award}>
+                  <dt>{e.award.startsWith('Master') ? 'MSc' : 'BTech'}</dt>
+                  <dd><strong>{e.award}</strong><span>{e.org}</span></dd>
+                </div>
               ))}
-            </ol>
+            </dl>
 
-            <h3 className="subhead">Certifications</h3>
-            <ul className="plain">
+            <h3 className="minihead">Certifications</h3>
+            <ul className="ledger ledger--list">
               {certifications.map((c) => <li key={c}>{c}</li>)}
             </ul>
           </div>
 
-          <div className="cv__col">
-            <h3 className="subhead">Skills</h3>
-            <dl className="skills">
+          <div>
+            <h3 className="minihead">Skills</h3>
+            <dl className="ledger ledger--skills">
               {skills.map((s) => (
-                <div key={s.group} className="skills__group">
+                <div className="ledger__row" key={s.group}>
                   <dt>{s.group}</dt>
-                  <dd>
-                    <ul className="chips">
-                      {s.items.map((i) => <li key={i}>{i}</li>)}
-                    </ul>
+                  <dd className="ledger__tags">
+                    {s.items.map((i) => <span key={i}>{i}</span>)}
                   </dd>
                 </div>
               ))}

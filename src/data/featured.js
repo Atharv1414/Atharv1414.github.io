@@ -5,6 +5,7 @@ const DP = `${GH}/daily-projects/tree/main`
 export const featured = [
   {
     id: 'withyreach-hotel',
+    caption: 'Home page at dusk. Move the sun with the slider and the whole site follows.',
     kind: 'Website',
     title: 'Withyreach Hotel',
     text: 'A website for a made-up hotel on the edge of a marsh. Its colours change through the day to match the real position of the sun, and visitors can drag the sun to see the site at any hour.',
@@ -18,6 +19,7 @@ export const featured = [
   },
   {
     id: 'lantern-hall',
+    caption: 'Choosing seats. Each seat is held for eight minutes while the visitor books.',
     kind: 'Full-stack website',
     title: 'Lantern Hall',
     text: 'A box office for a theatre. Visitors choose seats on a map, hold them for eight minutes, and book. The tests try hard to sell a seat twice, with crashes and retries at every step.',
@@ -31,6 +33,7 @@ export const featured = [
   },
   {
     id: 'ai-support-desk',
+    caption: 'Inbox with a refund waiting for a person, and a trace of what the agent did.',
     kind: 'AI',
     title: 'Open Desk',
     text: 'An AI helper for customer support. It answers from the help centre and shows its sources, never sends a reply that cites a section it did not find, and waits for a person before any refund.',
@@ -45,6 +48,7 @@ export const featured = [
   },
   {
     id: 'nyc-congestion-pricing-impact',
+    caption: 'Taxi speed inside the zone against the rest of Manhattan, with a placebo year on the left.',
     kind: 'Data analysis',
     title: 'NYC Congestion Pricing',
     text: "Did New York's new road charge make traffic faster? I compared taxi speeds inside the charging zone with other parts of Manhattan, before and after it started.",
@@ -57,6 +61,7 @@ export const featured = [
   },
   {
     id: 'ab-test-meta-analysis',
+    caption: 'Winning variants deliver about half the lift their own test claimed.',
     kind: 'Data science',
     title: 'A/B Test Study',
     text: 'How far can you trust the winner of an A/B test? I studied 32,487 real tests to measure how much winning results shrink when they are checked again.',
@@ -68,6 +73,7 @@ export const featured = [
   },
   {
     id: 'last-mile-delivery-bi',
+    caption: 'Network dashboard: KPI tiles rated against target, and the weekly on-time trend.',
     kind: 'Business intelligence',
     title: 'Last-Mile Delivery BI',
     text: 'A star schema, eight agreed KPIs and an offline dashboard for a parcel carrier, with drill-down pages for each depot.',
@@ -85,6 +91,6 @@ export const highlights = [
   { title: 'Warehouse Stock API', kind: 'C# API', figure: '3,000', text: 'reservations arriving together in a test, and stock was never oversold.', code: `${GH}/warehouse-stock-reservation-api` },
   { title: 'Factory Data Store', kind: 'C++', figure: '~1/6', text: 'of the space for machine readings, with safe recovery after a crash.', code: `${GH}/factory-telemetry-historian` },
   { title: 'Traffic Light Optimisation', kind: 'Computer vision', figure: '12–93%', text: 'less waiting at junctions in simulation, by counting cars on camera and adjusting the green lights.', code: `${GH}/traffic-light-optimisation` },
-  { title: 'Azure Handbook RAG', kind: 'AI', text: 'Answers questions about company documents and links each answer to its source. A citation check holds back answers that cite the wrong passage. Built and tested, not yet run on live Azure.', code: `${GH}/azure-handbook-rag` },
-  { title: 'Workout Buddy', kind: 'Mobile app', text: 'A phone app that counts your exercise reps and scores your form. Video stays on the phone.', code: `${GH}/workout_buddy` },
+  { title: 'Azure Handbook RAG', kind: 'AI', figure: 'Cited', text: 'Answers questions about company documents and links each answer to its source. A citation check holds back answers that cite the wrong passage. Built and tested, not yet run on live Azure.', code: `${GH}/azure-handbook-rag` },
+  { title: 'Workout Buddy', kind: 'Mobile app', figure: 'On device', text: 'A phone app that counts your exercise reps and scores your form. Video stays on the phone.', code: `${GH}/workout_buddy` },
 ]

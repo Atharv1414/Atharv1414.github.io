@@ -1,65 +1,87 @@
-import { useMemo, useState } from 'react'
-import { byDay, formatDate } from '../lib/projects.js'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { formatDate } from '../lib/projects.js'
 import { FAMILIES, familyOf } from '../lib/roles.js'
 
-const SHOW_DAYS = 7
+const SHOW_DAYS = 14
+const num = (n) => String(n).padStart(3, '0')
 
-/** The daily series as a log: one row per day, one tile per project, coloured by role family. */
-export default function BuildLog({ projects }) {
-  const days = useMemo(() => byDay(projects), [projects])
-  const recent = days.slice(0, SHOW_DAYS)
-  const latest = recent[0]?.items.at(-1)
+/** The daily series as a chart: one column per day, one tile per project, coloured by role family. */
+export default function BuildLog({ days, total }) {
+  const recent = days.slice(0, SHOW_DAYS).reverse()
+  const latest = days[0]?.items.at(-1)
   const [active, setActive] = useState(null)
+  const scroller = useRef(null)
   const shown = active || latest
-  const total = days.reduce((n, d) => n + d.items.length, 0)
+  const tallest = Math.max(1, ...recent.map((d) => d.items.length))
+
+  // Newest day sits on the right; start scrolled there when the log is wider than the screen.
+  useLayoutEffect(() => {
+    const el = scroller.current
+    if (el) el.scrollLeft = el.scrollWidth
+  }, [])
 
   if (!latest) return null
   return (
     <figure className="log" aria-labelledby="log-title">
       <figcaption className="log__head">
+        <span className="log__fig">Fig. 00</span>
         <span id="log-title" className="log__title">Build log</span>
         <span className="log__sub">
-          {total} projects in {days.length} days
+          {total} tested projects in {days.length} days, one or more every day
         </span>
       </figcaption>
 
-      <ol className="log__days" onMouseLeave={() => setActive(null)}>
-        {recent.map((d) => (
-          <li className="log__day" key={d.date}>
-            <span className="log__date">{formatDate(d.date, { year: false, weekday: true })}</span>
-            <ul className="log__tiles">
-              {d.items.map((p) => (
-                <li key={p.id}>
-                  <a
-                    className={`log__tile log__tile--${familyOf(p.role)}`}
-                    href={p.code}
-                    rel="noopener"
-                    aria-label={`${String(p.n).padStart(3, '0')}: ${p.name}, ${p.role}`}
-                    aria-current={shown.id === p.id ? 'true' : undefined}
-                    onMouseEnter={() => setActive(p)}
-                    onFocus={() => setActive(p)}
-                    onBlur={() => setActive(null)}
-                  >
-                    {String(p.n).padStart(3, '0')}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ol>
+      <div className="log__body">
+        <div className="log__scroll" ref={scroller}>
+          <ol
+            className="log__days"
+            style={{ '--days': recent.length, '--rows': tallest }}
+            onMouseLeave={() => setActive(null)}
+          >
+            {recent.map((d, di) => (
+              <li className="log__day" key={d.date}>
+                <ul className="log__tiles">
+                  {d.items.map((p, i) => (
+                    <li key={p.id} style={{ '--i': di * 2 + i }}>
+                      <a
+                        className={`log__tile tone--${familyOf(p.role)}`}
+                        href={p.code}
+                        rel="noopener"
+                        aria-label={`${num(p.n)}: ${p.name}, ${p.role}`}
+                        aria-current={shown.id === p.id ? 'true' : undefined}
+                        onMouseEnter={() => setActive(p)}
+                        onFocus={() => setActive(p)}
+                        onBlur={() => setActive(null)}
+                      >
+                        {num(p.n)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <span className="log__date">
+                  <span>{formatDate(d.date, { year: false, weekday: true }).split(' ')[0]}</span>
+                  {formatDate(d.date, { year: false })}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
 
-      <div className="log__detail" aria-hidden="true">
-        <span className="log__detail-n">{active ? String(shown.n).padStart(3, '0') : 'Latest'}</span>
-        <span className="log__detail-name">{shown.name}</span>
-        <span className="log__detail-role">{shown.role}</span>
+        <div className="log__readout" aria-hidden="true">
+          <p className="log__readout-label">{active ? 'Selected' : 'Latest'}</p>
+          <p className="log__readout-n">{num(shown.n)}</p>
+          <p className="log__readout-name">{shown.name}</p>
+          <p className="log__readout-role">
+            <i className={`log__swatch tone--${familyOf(shown.role)}`} />
+            {shown.role} · {formatDate(shown.date, { year: false })}
+          </p>
+          <ul className="log__legend" aria-label="Colour key">
+            {FAMILIES.map((f) => (
+              <li key={f.id}><i className={`log__swatch tone--${f.id}`} />{f.label}</li>
+            ))}
+          </ul>
+        </div>
       </div>
-
-      <ul className="log__legend" aria-label="Colour key">
-        {FAMILIES.map((f) => (
-          <li key={f.id}><i className={`log__swatch log__tile--${f.id}`} aria-hidden="true" />{f.label}</li>
-        ))}
-      </ul>
     </figure>
   )
 }

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../data/profile.js'
+import { formatDate } from '../lib/projects.js'
 
 const NAV = [
-  ['#work', 'Work'],
-  ['#projects', 'All projects'],
-  ['#about', 'About'],
-  ['#contact', 'Contact'],
+  ['#work', 'Work', '01'],
+  ['#projects', 'Index', '02'],
+  ['#about', 'About', '03'],
+  ['#contact', 'Contact', '04'],
 ]
 
 function systemDark() {
@@ -33,23 +34,26 @@ export function useTheme() {
   return [theme, toggle]
 }
 
-export default function Header() {
+export default function Header({ updated }) {
   const [theme, toggle] = useTheme()
   const dark = theme === 'dark'
   return (
     <header className="header">
       <div className="wrap header__inner">
-        <a className="header__name" href="#top">
-          <span className="header__mark" aria-hidden="true"><i /><i /><i /><i /></span>
-          {profile.name}
+        <a className="header__brand" href="#top">
+          <span className="header__mark" aria-hidden="true">AP</span>
+          <span className="header__name">{profile.name}</span>
         </a>
-        <nav aria-label="Sections">
-          <ul className="header__nav">
-            {NAV.map(([href, label]) => (
-              <li key={href}><a href={href}>{label}</a></li>
+        <nav aria-label="Sections" className="header__nav">
+          <ul>
+            {NAV.map(([href, label, n]) => (
+              <li key={href}>
+                <a href={href}><span className="header__n" aria-hidden="true">{n}</span>{label}</a>
+              </li>
             ))}
           </ul>
         </nav>
+        <p className="header__rev">Rev. {formatDate(updated)}</p>
         <button
           type="button"
           className="header__theme"
@@ -57,15 +61,9 @@ export default function Header() {
           aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
           title={dark ? 'Light theme' : 'Dark theme'}
         >
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            {dark ? (
-              <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-                <circle cx="12" cy="12" r="4.2" />
-                <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
-              </g>
-            ) : (
-              <path fill="currentColor" d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z" />
-            )}
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+            <path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" />
           </svg>
         </button>
       </div>

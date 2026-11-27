@@ -20,7 +20,7 @@ test('a saved theme applies before the page draws', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('theme', 'dark'))
   await page.goto('/')
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
-  expect(bg).toBe('rgb(19, 19, 17)')
+  expect(bg).toBe('rgb(11, 12, 14)')
 })
 
 test('every screenshot loads', async ({ page }) => {

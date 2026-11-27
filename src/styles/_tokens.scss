@@ -1,34 +1,44 @@
 // Colour tokens. Light is the default; dark follows the system unless the visitor picks a theme.
 @mixin light {
-  --paper: #f6f4ef;
-  --paper-2: #eeebe3;
-  --card: #fbfaf7;
-  --ink: #1b1a17;
-  --ink-2: #57534a;
-  --line: #d8d3c7;
-  --accent: #c2381a;
-  --accent-ink: #fff;
-  --build: #2f5fd0;
-  --data: #16766c;
-  --ai: #7246dc;
-  --business: #8f620b;
-  --shadow: 0 1px 2px rgb(27 26 23 / 6%), 0 12px 32px -12px rgb(27 26 23 / 18%);
+  --paper: #f2f2ee;
+  --panel: #fafaf7;
+  --tint: #e9e9e3;
+  --ink: #0d0e10;
+  --ink-2: #4a4d55;
+  --ink-3: #62656d;
+  --rule: #d3d3cb;
+  --accent: #2337f0;
+  --accent-soft: rgb(35 55 240 / 8%);
+  --on-accent: #fff;
+  --signal: #0a8a4a;
+  --build: #2337f0;
+  --data: #0a7559;
+  --ai: #7a2ee6;
+  --business: #b0500a;
+  --tile-ink: #fff;
+  --plate: #fcfcfa;
+  --accent-inv: #9aa8ff;
 }
 
 @mixin dark {
-  --paper: #131311;
-  --paper-2: #1a1a17;
-  --card: #1f1e1b;
-  --ink: #edeae3;
-  --ink-2: #aaa59a;
-  --line: #34322d;
-  --accent: #ff7a52;
-  --accent-ink: #1b1a17;
-  --build: #6f98ff;
-  --data: #35c2b1;
-  --ai: #b293ff;
-  --business: #e3b04b;
-  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 12px 32px -12px rgb(0 0 0 / 60%);
+  --paper: #0b0c0e;
+  --panel: #121317;
+  --tint: #16181c;
+  --ink: #ecedef;
+  --ink-2: #a9acb4;
+  --ink-3: #8d9099;
+  --rule: #272a31;
+  --accent: #8c9cff;
+  --accent-soft: rgb(140 156 255 / 10%);
+  --on-accent: #0b0c0e;
+  --signal: #39d488;
+  --build: #8c9cff;
+  --data: #3fcfa6;
+  --ai: #bc98ff;
+  --business: #f2a45f;
+  --tile-ink: #0b0c0e;
+  --plate: #fcfcfa;
+  --accent-inv: #2337f0;
 }
 
 :root {
@@ -51,8 +61,8 @@
   color-scheme: dark;
 }
 
-$display: 'Fraunces Variable', georgia, serif;
-$sans: 'IBM Plex Sans', system-ui, sans-serif;
-$mono: 'IBM Plex Mono', ui-monospace, monospace;
-$wide: 900px;
-$narrow: 600px;
+$display: 'Bricolage Grotesque Variable', 'Helvetica Neue', arial, sans-serif;
+$sans: 'Instrument Sans Variable', system-ui, sans-serif;
+$mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+$wide: 960px;
+$mid: 720px;
