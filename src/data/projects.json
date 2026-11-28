@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-26",
+  "updated": "2026-11-28",
   "projects": [
     {
       "id": "expense-tracker-cli",
@@ -200,6 +200,72 @@
       "summary": "An operations BI solution for Kestrel Parcels, a fictional UK last-mile carrier with six depots, 36 routes, 72 drivers and 48 vans."
     },
     {
+      "id": "streaming-feature-flags",
+      "name": "Streaming Feature-Flag Service",
+      "role": "Software Engineer",
+      "stack": "C# / .NET 10, ASP.NET Core minimal APIs, EF Core + SQLite (optimistic concurrency, migrations), hand-written rule parser, Murmur3 bucketing, Channels, SRM chi-square, xUnit",
+      "date": "2026-11-27",
+      "n": 22,
+      "series": "daily",
+      "code": "https://github.com/Atharv1414/daily-projects/tree/main/streaming-feature-flags",
+      "summary": "A feature-flag and gradual-rollout service for Corvid TV, an invented UK streaming platform."
+    },
+    {
+      "id": "narrowboat-hire",
+      "name": "Kestrel & Lock: Narrowboat Holidays",
+      "role": "Front-End Engineer",
+      "stack": "React 19, JavaScript, SCSS, hand-drawn SVG map and lock elevations, route planner (cycle search, Dijkstra, DP itinerary), Vitest, Playwright + axe",
+      "date": "2026-11-27",
+      "n": 23,
+      "series": "daily",
+      "code": "https://github.com/Atharv1414/daily-projects/tree/main/narrowboat-hire",
+      "summary": "A website for an invented narrowboat hire company on an invented English canal network."
+    },
+    {
+      "id": "energy-triage-lora",
+      "name": "Energy Message Triage: LoRA on a Tiny Transformer",
+      "role": "Machine Learning Engineer",
+      "stack": "Python, PyTorch: GPT-style model and BPE trained from scratch, LoRA vs full vs head-only fine-tuning, constrained decoding, int8, held-out-phrasing eval vs TF-IDF baseline",
+      "date": "2026-11-27",
+      "n": 24,
+      "series": "daily",
+      "code": "https://github.com/Atharv1414/daily-projects/tree/main/energy-triage-lora",
+      "summary": "A small GPT-style language model, built from a config and trained from scratch on a laptop CPU, then fine-tuned three ways (head only, LoRA, full) to triage customer messages for Fenwick…"
+    },
+    {
+      "id": "gym-class-booking-api",
+      "name": "Gym Class Booking API",
+      "role": "Software Engineer",
+      "stack": "Python, FastAPI, SQLAlchemy 2.0 + SQLite (partial unique index, row locks), Pydantic v2, JWT + PBKDF2, FIFO waitlist state machine, idempotency keys, pytest (99% coverage)",
+      "date": "2026-11-28",
+      "n": 25,
+      "series": "daily",
+      "code": "https://github.com/Atharv1414/daily-projects/tree/main/gym-class-booking-api",
+      "summary": "A three-studio gym runs about 100 classes a fortnight."
+    },
+    {
+      "id": "equities-matching-engine",
+      "name": "Equities Matching Engine",
+      "role": "Software Engineer",
+      "stack": "C++20, CMake, GoogleTest: price-time order book, icebergs, STP, auction uncross, volatility collar, CRC-checked write-ahead journal with replay, lock-free SPSC pipeline, 10.8M commands/s",
+      "date": "2026-11-28",
+      "n": 26,
+      "series": "daily",
+      "code": "https://github.com/Atharv1414/daily-projects/tree/main/equities-matching-engine",
+      "summary": "The order book and matching engine for Thamesgate MTF, an invented UK share-trading venue, written from scratch in C++20."
+    },
+    {
+      "id": "planning-casework-mcp",
+      "name": "Planning Casework MCP Server and Agent",
+      "role": "Agentic AI Engineer",
+      "stack": "Python, MCP SDK (FastMCP server + stdio client), Claude tool use (Anthropic SDK), explicit agent loop, human approval, injection defence, grounded-answer check, tracing, 52-case eval suite",
+      "date": "2026-11-28",
+      "n": 27,
+      "series": "daily",
+      "code": "https://github.com/Atharv1414/daily-projects/tree/main/planning-casework-mcp",
+      "summary": "An MCP (Model Context Protocol) server that gives an AI assistant safe access to a council planning department's casework, plus a Claude agent client that uses it."
+    },
+    {
       "id": "candid-blog",
       "name": "Candid Blog",
       "role": "Software Engineer",
@@ -228,6 +294,17 @@
       "series": "portfolio",
       "code": "https://github.com/Atharv1414/daily-projects/tree/main/french-lingo",
       "summary": "A desktop vocabulary trainer that schedules each word for each learner with spaced repetition."
+    },
+    {
+      "id": "rowdelta",
+      "name": "rowdelta",
+      "role": "Data Engineer",
+      "stack": "Python, DuckDB, SQL, GitHub Actions",
+      "series": "standalone",
+      "date": "2026-11-28",
+      "summary": "Diff two tables by key: added, removed and changed rows, column by column. CSV, Parquet, JSON, SQLite, DuckDB and git revisions. Fast on DuckDB; CLI, Python API and GitHub Action.",
+      "code": "https://github.com/Atharv1414/rowdelta",
+      "live": null
     },
     {
       "id": "withyreach-hotel",

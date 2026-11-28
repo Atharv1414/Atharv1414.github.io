@@ -4,6 +4,19 @@ const DP = `${GH}/daily-projects/tree/main`
 
 export const featured = [
   {
+    id: 'rowdelta',
+    caption: 'Comparing two monthly customer exports: added, removed and changed rows, and a new column.',
+    kind: 'Open-source tool',
+    title: 'rowdelta',
+    text: 'A command-line tool, Python library and GitHub Action that shows exactly what changed between two versions of a table: which rows were added, removed and changed, and the old and new value of every changed column. It reads CSV, Parquet, JSON, SQLite, DuckDB or a file at a git revision.',
+    figure: { value: '7.3 s', label: 'to compare two tables of 10 million rows on a laptop' },
+    result: 'Tested against a plain-Python reference on hundreds of random tables every run, on Linux, macOS and Windows.',
+    stack: ['Python', 'DuckDB', 'SQL', 'GitHub Actions'],
+    image: { src: 'shots/rowdelta.svg', w: 1190, h: 1002, alt: 'rowdelta output in a terminal: 2 added, 1 removed and 3 changed rows, the changed columns, and before and after values.' },
+    code: `${GH}/rowdelta`,
+    data: 'Your own data',
+  },
+  {
     id: 'withyreach-hotel',
     caption: 'Home page at dusk. Move the sun with the slider and the whole site follows.',
     kind: 'Website',

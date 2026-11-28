@@ -16,6 +16,7 @@ const OUT = new URL('../src/data/projects.json', import.meta.url)
 // Standalone repositories. Where a project also has a folder in daily-projects,
 // the standalone repository wins, because that is where further work happens.
 const STANDALONE = [
+  { slug: 'rowdelta', name: 'rowdelta', role: 'Data Engineer', stack: 'Python, DuckDB, SQL, GitHub Actions' },
   { slug: 'withyreach-hotel', name: 'Withyreach Hotel', role: 'Front-End Engineer', stack: 'React 19, JavaScript, SCSS', live: true },
   { slug: 'lantern-hall', name: 'Lantern Hall', role: 'Full-Stack Engineer', stack: 'React, FastAPI, MongoDB', live: true },
   { slug: 'ai-support-desk', name: 'Open Desk', role: 'AI Engineer', stack: 'React, Python, MySQL, RAG, LoRA', live: true },
